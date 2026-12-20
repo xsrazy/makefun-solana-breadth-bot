@@ -26,6 +26,11 @@ const STARTER_WEIGHT = 0.5;
 const MAX_WEIGHT = 0.25;
 const TRAIL_ATR = 2.5;
 const MAX_SLIPPAGE_BPS = 10_000;
+// Revision (coordinator, after local check): guardrail thresholds named once
+// here instead of inline literals; values and behavior unchanged.
+const BREADTH_GATE = 4;
+const DD_HALVE = 0.08;
+const DD_SUSPEND = 0.15;
 
 interface Hist { c: number[]; h: number[]; l: number[] }
 const hist = new Map<string, Hist>();
@@ -183,7 +188,7 @@ await runBars({
         return d !== 0 ? d : a < b ? -1 : 1;
       });
 
-    if (breadth < 4 || ranked.length === 0 || dd >= 0.15) {
+    if (breadth < BREADTH_GATE || ranked.length === 0 || dd >= DD_SUSPEND) {
       if (i >= 42 && state.positions.size === 0) {
         const top2 = [...symbols]
           .filter((s) => feats.has(s))
@@ -204,7 +209,7 @@ await runBars({
 
     const top = breadth >= 6 ? 4 : 3;
     let exposure = breadth >= 6 ? 1.0 : 0.85;
-    if (dd >= 0.08) exposure /= 2;
+    if (dd >= DD_HALVE) exposure /= 2;
     const pick = ranked.slice(0, top);
     for (const symbol of state.positions.keys()) {
       const f = feats.get(symbol);
