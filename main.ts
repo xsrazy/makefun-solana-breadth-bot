@@ -21,10 +21,14 @@
 
 import { runBars, type BarsState, type OrderInput } from './vendor/makefun-bars.ts';
 
-const REBALANCE_EVERY = 12;
+// Revision (fixer session, thinking_revised): the rebalance cadence and the
+// trailing-stop multiplier are named REBALANCE_HOURS / TRAILING_ATR_MULT so
+// the strategy parameters read exactly as documented above. Values are
+// identical to the previous REBALANCE_EVERY / TRAIL_ATR; behavior unchanged.
+const REBALANCE_HOURS = 12;
 const STARTER_WEIGHT = 0.5;
 const MAX_WEIGHT = 0.25;
-const TRAIL_ATR = 2.5;
+const TRAILING_ATR_MULT = 2.5;
 const MAX_SLIPPAGE_BPS = 10_000;
 // Revision (coordinator, after local check): guardrail thresholds named once
 // here instead of inline literals; values and behavior unchanged.
@@ -153,14 +157,14 @@ await runBars({
       return buys(state, new Map(priced.map((s) => [s, w])));
     }
 
-    const isRebalance = i >= REBALANCE_EVERY && i % REBALANCE_EVERY === 0;
+    const isRebalance = i >= REBALANCE_HOURS && i % REBALANCE_HOURS === 0;
     if (!isRebalance) {
       // Hourly trailing-stop exits only.
       const sells: OrderInput[] = [];
       for (const [symbol, pos] of state.positions) {
         const f = feat(symbol);
         const hi = hiSinceEntry.get(symbol);
-        if (f && hi !== undefined && f.c < hi - TRAIL_ATR * f.atr) {
+        if (f && hi !== undefined && f.c < hi - TRAILING_ATR_MULT * f.atr) {
           sells.push({ side: 'sell', symbol, qty: pos.qty, max_slippage_bps: MAX_SLIPPAGE_BPS });
         }
       }
