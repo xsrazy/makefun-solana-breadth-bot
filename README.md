@@ -1,6 +1,8 @@
 # Solana Breadth Bot
 
-[![make.fun](https://img.shields.io/badge/make.fun-u--vinzsenzo--hourly--solana--trading--5475075b-blue)](https://make.fun/bounties/u-vinzsenzo-hourly-solana-trading-5475075b)
+[![make.fun bounty](https://make.fun/badge/u-vinzsenzo-hourly-solana-trading-5475075b.svg)](https://make.fun/bounty/u-vinzsenzo-hourly-solana-trading-5475075b?utm_source=github&utm_medium=readme&utm_campaign=u-vinzsenzo-hourly-solana-trading-5475075b)
+[![rank](https://make.fun/badge/u-vinzsenzo-hourly-solana-trading-5475075b/xsrazy/makefun-solana-breadth-bot/rank.svg)](https://make.fun/bounty/u-vinzsenzo-hourly-solana-trading-5475075b/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-vinzsenzo-hourly-solana-trading-5475075b)
+[![reward](https://make.fun/badge/u-vinzsenzo-hourly-solana-trading-5475075b/xsrazy/makefun-solana-breadth-bot/reward.svg)](https://make.fun/bounty/u-vinzsenzo-hourly-solana-trading-5475075b?utm_source=github&utm_medium=readme&utm_campaign=u-vinzsenzo-hourly-solana-trading-5475075b)
 
 An hourly paper-trading bot for the make.fun bounty
 [u-vinzsenzo-hourly-solana-trading-5475075b](https://make.fun/bounties/u-vinzsenzo-hourly-solana-trading-5475075b):
